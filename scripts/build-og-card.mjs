@@ -143,6 +143,40 @@ const MINING = {
   },
 };
 
+/** Copy for the quantum guide card. The figures count the post's own parts and its two signed-off dates. */
+const QUANTUM = {
+  en: {
+    eyebrow: "GUIDE  ·  QUBITS TO P VS BQP",
+    h: ["Quantum computing,", "explained plainly"],
+    sub: [
+      "Qubits, interference, how a QPU works beside",
+      "CPUs and GPUs, and what P vs BQP means.",
+    ],
+    stats: [
+      ["13", "sections, from bits", "to P vs BQP"],
+      ["8", "step-through diagrams", "and 4 charts"],
+      ["2", "dates to know:", "NIST 2024, ASD 2030"],
+    ],
+    stages: "cooling stages",
+    chip: "qubit chip",
+  },
+  fr: {
+    eyebrow: "GUIDE  ·  DES QUBITS À P VS BQP",
+    h: ["L’informatique quantique,", "expliquée simplement"],
+    sub: [
+      "Qubits, interférence, le QPU à côté des CPU",
+      "et des GPU, et ce que signifie P vs BQP.",
+    ],
+    stats: [
+      ["13", "sections, des bits", "à P vs BQP"],
+      ["8", "schémas pas à pas", "et 4 graphiques"],
+      ["2", "dates à retenir :", "NIST 2024, ASD 2030"],
+    ],
+    stages: "étages de refroidissement",
+    chip: "puce à qubits",
+  },
+};
+
 const W = 1200;
 const VIOLET = "#8b5cf6";
 const CYAN = "#22d3ee";
@@ -271,11 +305,64 @@ const miningPicture = (T) => `${STRATA.map(([y, h, o], i) => `<rect x="700" y="$
     <text x="935" y="${GROUND - 34}" text-anchor="middle" ${F} font-size="13" font-weight="600" fill="${MUTED}" letter-spacing="1.2">${esc(T.sensors.toUpperCase())}</text>
     <text x="935" y="${GROUND + 248}" text-anchor="middle" ${F} font-size="15" font-weight="600" fill="${MUTED}" letter-spacing="1.5">${esc(T.holes.toUpperCase())}</text>`;
 
+/** The quantum picture: the cryostat "chandelier" — plates narrowing toward the cold end, coax lines, the chip. */
+const QX = 935;
+const Q_PLATES = [
+  [118, 190],
+  [190, 166],
+  [256, 142],
+  [318, 118],
+  [374, 96],
+];
+const Q_CHIP = 444;
+const qubitAt = (u, v) => ({ x: QX + (u - v) * 24, y: Q_CHIP + (u + v) * 7 });
+const quantumPicture = (T) => {
+  let out = "";
+  /* Rods and central cans between the plates. */
+  for (let i = 0; i < Q_PLATES.length - 1; i++) {
+    const [y0, r0] = Q_PLATES[i];
+    const [y1, r1] = Q_PLATES[i + 1];
+    const rr = Math.min(r0, r1) * 0.82;
+    out += `<path d="M${QX - rr} ${y0}V${y1}M${QX + rr} ${y0}V${y1}" stroke="${INK}" stroke-opacity="0.35" stroke-width="3"/>`;
+    const cw = 44 - i * 6;
+    out += `<rect x="${QX - cw / 2}" y="${y0 + 12}" width="${cw}" height="${y1 - y0 - 24}" rx="6" fill="#2a2356" stroke="${VIOLET}" stroke-opacity="0.6" stroke-width="1.5"/>`;
+  }
+  /* Coax lines, top plate to chip. */
+  for (let k = 0; k < 8; k++) {
+    const side = k % 2 ? 1 : -1;
+    const r0 = Q_PLATES[0][1] * (0.3 + 0.08 * (k >> 1));
+    const x0 = QX + side * r0;
+    const x1 = QX + side * (10 + 6 * (k >> 1));
+    out += `<path d="M${x0.toFixed(1)} ${Q_PLATES[0][0]}C${(x0 + side * 14).toFixed(1)} 260 ${(x1 + side * 26).toFixed(1)} 360 ${x1.toFixed(1)} ${Q_CHIP - 6}" fill="none" stroke="${CYAN}" stroke-opacity="${0.35 + 0.08 * (k >> 1)}" stroke-width="2"/>`;
+  }
+  /* Plates, back to front. */
+  for (const [y, r] of Q_PLATES) {
+    out += `<ellipse cx="${QX}" cy="${y + 6}" rx="${r}" ry="${(r * 0.17).toFixed(1)}" fill="#0b0a18" fill-opacity="0.9"/>`;
+    out += `<ellipse cx="${QX}" cy="${y}" rx="${r}" ry="${(r * 0.17).toFixed(1)}" fill="#1d1838" stroke="${VIOLET}" stroke-width="2.5"/>`;
+  }
+  /* Cold finger and chip with its 3×3 qubits; one coupled pair lit. */
+  out += `<path d="M${QX} ${Q_PLATES[4][0]}V${Q_CHIP - 8}" stroke="${INK}" stroke-opacity="0.45" stroke-width="6"/>`;
+  out += `<path d="M${QX - 84} ${Q_CHIP}L${QX} ${Q_CHIP - 24}L${QX + 84} ${Q_CHIP}L${QX} ${Q_CHIP + 24}Z" fill="#16132a" stroke="${CYAN}" stroke-width="2"/>`;
+  for (let u = -1; u <= 1; u++)
+    for (let v = -1; v <= 1; v++) {
+      const p = qubitAt(u, v);
+      const hot = v === 0 && (u === -1 || u === 0);
+      out += `<circle cx="${p.x}" cy="${p.y}" r="${hot ? 6 : 4.5}" fill="${hot ? CYAN : INK}" fill-opacity="${hot ? 1 : 0.55}"/>`;
+    }
+  const a = qubitAt(-1, 0);
+  const b = qubitAt(0, 0);
+  out += `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${CYAN}" stroke-width="3" stroke-linecap="round"/>`;
+  out += `<text x="${QX}" y="${Q_PLATES[0][0] - 46}" text-anchor="middle" ${F} font-size="15" font-weight="600" fill="${MUTED}" letter-spacing="1.5">${esc(T.stages.toUpperCase())}</text>`;
+  out += `<text x="${QX}" y="${Q_CHIP + 62}" text-anchor="middle" ${F} font-size="15" font-weight="600" fill="${CYAN}" letter-spacing="1.5">${esc(T.chip.toUpperCase())}</text>`;
+  return out;
+};
+
 /** Every card this script draws. `node scripts/build-og-card.mjs dram` renders one. */
 const CARDS = {
   signals: { copy: SIGNALS, defs: signalsDefs, picture: signalsPicture },
   dram: { copy: DRAM, defs: dramDefs, picture: dramPicture },
   mining: { copy: MINING, defs: "", picture: miningPicture },
+  quantum: { copy: QUANTUM, defs: "", picture: quantumPicture },
 };
 
 /** One card as SVG. `H` is 630 for the site card, 675 for the 16:9 social copy. */

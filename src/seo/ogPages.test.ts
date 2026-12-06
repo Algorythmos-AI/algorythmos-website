@@ -28,6 +28,11 @@ describe('Open Graph cards that use an image', () => {
     expect(size(file)).toEqual([1200, 630]);
   });
 
+  it('the quantum guide has its own finished card in each locale', () => {
+    expect(ogPages['au-en/blog/quantum-computing-explained']?.card).toBe('./src/assets/og/card-quantum-en.png');
+    expect(ogPages['fr-fr/blog/quantum-computing-explained']?.card).toBe('./src/assets/og/card-quantum-fr.png');
+  });
+
   it('a finished card exists for every locale of its page, each with its own file', () => {
     const finished = Object.keys(ogPages).filter((k) => ogPages[k].card);
     const pages = new Set(finished.map((k) => k.replace(/^[^/]+\//, '')));
