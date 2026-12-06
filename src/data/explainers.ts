@@ -1,6 +1,8 @@
 /**
  * Explainers — the small step-through diagrams inside long evidence reports.
  *
+ * Blog posts can place them too, with a `{ kind: 'explainer', id }` body block (src/data/blog.ts).
+ *
  * Copy lives in i18n (`explainers.<id>.{title,caption,steps.N,labels.*}`); this
  * module carries structure only. Each diagram is server-rendered in its final,
  * fully labelled state; `src/lib/explainerLoop.ts` only adds the stepping.
@@ -35,6 +37,11 @@ export const EXPLAINER_IDS = [
   'qual-ladder',
   'explore-flow',
   'pilot-roadmap',
+  'qubit-state',
+  'amplitude-interference',
+  'quantum-stack',
+  'hybrid-compute',
+  'complexity-map',
 ] as const;
 export type ExplainerId = (typeof EXPLAINER_IDS)[number];
 
@@ -62,6 +69,11 @@ export const EXPLAINER_STEPS: Record<ExplainerId, number> = {
   'qual-ladder': 6,
   'explore-flow': 5,
   'pilot-roadmap': 4,
+  'qubit-state': 5,
+  'amplitude-interference': 5,
+  'quantum-stack': 6,
+  'hybrid-compute': 5,
+  'complexity-map': 5,
 };
 
 /**

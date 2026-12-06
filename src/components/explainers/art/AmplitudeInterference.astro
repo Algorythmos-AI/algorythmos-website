@@ -1,0 +1,54 @@
+---
+/**
+ * Interference, drawn as amplitude bars for eight possible answers (Grover-style search):
+ * equal start, the marked answer's sign flipped, wrong answers shrinking as the marked one grows,
+ * then a measurement that almost always returns the marked answer.
+ */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.amplitude-interference.labels.${name}`);
+const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const marked = 5;
+const W = 34;
+const xs = names.map((_, i) => 40 + i * 56);
+const axis = 180;
+/** Bar from the axis: positive amplitudes go up, negative go down. */
+const bar = (i: number, a: number) => ({ x: xs[i], y: a >= 0 ? axis - a : axis, width: W, height: Math.max(Math.abs(a), 2) });
+const others = names.map((_, i) => i).filter((i) => i !== marked);
+---
+
+<svg class="ex-art" viewBox="0 0 560 300" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ex-interf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ex-arrow-brand" d="M0 0 10 5 0 10z"></path>
+    </marker>
+  </defs>
+
+  <text class="ex-sub" x="20" y="26">{L('amplitude')}</text>
+  <path class="ex-grid" d={`M24 ${axis}H516`}></path>
+  {names.map((n, i) => (
+    <text class={i === marked ? 'ex-label' : 'ex-sub'} x={xs[i] + W / 2} y={axis + 64} text-anchor="middle">{n}</text>
+  ))}
+
+  {/* 0: every answer starts with the same amplitude */}
+  {others.map((i) => <rect class="ex-node" data-at="0" data-until="2" {...bar(i, 44)} rx="4"></rect>)}
+  <rect class="ex-node" data-at="0" data-until="1" {...bar(marked, 44)} rx="4"></rect>
+
+  {/* 1: a check flips the sign of the right answer, without revealing it */}
+  <rect class="ex-warn" data-at="1" data-until="2" {...bar(marked, -44)} rx="4"></rect>
+  <text class="ex-sub" data-at="1" data-until="2" x={xs[marked] + W / 2} y={axis + 86} text-anchor="middle">{L('flipped')}</text>
+
+  {/* 2: one round of interference — wrong answers shrink, the right one grows */}
+  {others.map((i) => <rect class="ex-node" data-at="2" data-until="3" {...bar(i, 20)} rx="4"></rect>)}
+  <rect class="ex-node-brand" data-at="2" data-until="3" {...bar(marked, 96)} rx="4"></rect>
+
+  {/* 3: after about √N rounds the wrong answers have nearly cancelled */}
+  {others.map((i) => <rect class="ex-node" data-at="3" {...bar(i, 4)} rx="2"></rect>)}
+  <rect class="ex-node-brand" data-at="3" {...bar(marked, 130)} rx="4"></rect>
+
+  {/* 4: measuring now returns the right answer almost every time */}
+  <path class="ex-flow" data-at="4" d={`M${xs[marked] + W + 6} ${axis - 110}H${474}`} marker-end="url(#ex-interf-arrow)"></path>
+  <rect class="ex-node-brand" data-at="4" x="478" y={axis - 130} width="62" height="40" rx="8"></rect>
+  <text class="ex-label" data-at="4" x="509" y={axis - 105} text-anchor="middle">F</text>
+  <text class="ex-sub" data-at="4" x="509" y={axis - 140} text-anchor="middle">{L('result')}</text>
+</svg>

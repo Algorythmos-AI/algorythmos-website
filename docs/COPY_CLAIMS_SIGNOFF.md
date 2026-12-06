@@ -496,6 +496,18 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
 - [ ] **Four service guides (27 Sep 2026):** `llmops-in-production`, `ai-platform-kubernetes`,
       `model-monitoring-drift`, `feature-stores-lineage` (EN + FR). Practice guidance only: no statistics, no
       client claims, no charts. PSI is named as "a common measure", with no thresholds asserted as fact.
+- [x] **Quantum computing guide (6 Dec 2026):** `quantum-computing-explained` (EN + FR). A teaching guide
+      built from Sam's draft, with no client claims and no statistics. Every chart is arithmetic, checked in code:
+      digit counts of n², n³ and 2ⁿ; the exact outcome probabilities of a Bell pair and of two independent
+      qubits; the binomial chance a majority of k runs is wrong at 2/3 per run (81 runs ≈ 0.1%); and N against
+      round(π/4·√N) Grover iterations. The five diagrams (`qubit-state`, `amplitude-interference`,
+      `quantum-stack`, `hybrid-compute`, `complexity-map`) are captioned as schematics; the class map shows
+      the proven containments and labels NP's relation to BQP as unknown. External facts, both re-checked
+      on 6 Dec 2026:
+      - NIST approved FIPS 203, 204 and 205 on 13 Aug 2024 — https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved
+      - ASD's ISM recommends ceasing traditional asymmetric cryptography by the end of 2030, and suggests a
+        cryptographic bill of materials — https://www.cyber.gov.au/business-government/secure-design/planning-post-quantum-cryptography
+- [ ] **Sam to confirm** the post's framing of complexity theory (P vs BPP vs BQP) reads correctly for students.
 
 ---
 

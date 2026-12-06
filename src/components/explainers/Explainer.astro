@@ -31,11 +31,18 @@ import FootprintVsStack from './art/FootprintVsStack.astro';
 import QualLadder from './art/QualLadder.astro';
 import ExploreFlow from './art/ExploreFlow.astro';
 import PilotRoadmap from './art/PilotRoadmap.astro';
+import QubitState from './art/QubitState.astro';
+import AmplitudeInterference from './art/AmplitudeInterference.astro';
+import QuantumStack from './art/QuantumStack.astro';
+import HybridCompute from './art/HybridCompute.astro';
+import ComplexityMap from './art/ComplexityMap.astro';
 
 interface Props {
   id: ExplainerId;
+  /** `stacked` puts the steps under the diagram at every width, for narrow columns such as a blog post. */
+  layout?: 'side' | 'stacked';
 }
-const { id } = Astro.props;
+const { id, layout = 'side' } = Astro.props;
 const t = useTranslations(asLocale(Astro.currentLocale));
 
 const ART = {
@@ -61,6 +68,11 @@ const ART = {
   'qual-ladder': QualLadder,
   'explore-flow': ExploreFlow,
   'pilot-roadmap': PilotRoadmap,
+  'qubit-state': QubitState,
+  'amplitude-interference': AmplitudeInterference,
+  'quantum-stack': QuantumStack,
+  'hybrid-compute': HybridCompute,
+  'complexity-map': ComplexityMap,
 } satisfies Record<ExplainerId, unknown>;
 const Art = ART[id];
 
@@ -79,7 +91,7 @@ const headingId = `ex-${id}-title`;
     <h3 id={headingId} class="text-base font-semibold text-ink">{t(`explainers.${id}.title`)}</h3>
     <p class="mt-1 text-sm text-ink-muted">{t(`explainers.${id}.caption`)}</p>
   </figcaption>
-  <div class="mt-5 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
+  <div class:list={['mt-5 grid items-start gap-6', layout === 'side' && 'lg:grid-cols-[1.35fr_1fr]']}>
     <div class="ex-stage rounded-xl border border-line/70 bg-surface-2/40 p-2 sm:p-3">
       <Art />
     </div>
