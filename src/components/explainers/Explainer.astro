@@ -36,6 +36,9 @@ import AmplitudeInterference from './art/AmplitudeInterference.astro';
 import QuantumStack from './art/QuantumStack.astro';
 import HybridCompute from './art/HybridCompute.astro';
 import ComplexityMap from './art/ComplexityMap.astro';
+import BellCircuit from './art/BellCircuit.astro';
+import QuantumFit from './art/QuantumFit.astro';
+import PqcTimeline from './art/PqcTimeline.astro';
 
 interface Props {
   id: ExplainerId;
@@ -73,6 +76,9 @@ const ART = {
   'quantum-stack': QuantumStack,
   'hybrid-compute': HybridCompute,
   'complexity-map': ComplexityMap,
+  'bell-circuit': BellCircuit,
+  'quantum-fit': QuantumFit,
+  'pqc-timeline': PqcTimeline,
 } satisfies Record<ExplainerId, unknown>;
 const Art = ART[id];
 

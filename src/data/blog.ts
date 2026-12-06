@@ -61,7 +61,7 @@ export const blog: BlogPost[] = [
     slug: 'quantum-computing-explained',
     postIndex: 24,
     date: '2026-12-06',
-    // A teaching guide: five step-through diagrams and four charts, placed in the flow of the text.
+    // A teaching guide: eight step-through diagrams and four charts, placed in the flow of the text.
     // Every chart is arithmetic; the only external facts are the NIST and ASD items in section 13
     // (docs/COPY_CLAIMS_SIGNOFF.md §6).
     mentions: [
@@ -78,6 +78,7 @@ export const blog: BlogPost[] = [
       { kind: 'prose', base: 'content.4', paragraphs: [0, 1] },
       { kind: 'chart', label: 'Bell pair versus independent qubits', index: 1 },
       { kind: 'prose', base: 'content.5', paragraphs: [0], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'bell-circuit' },
       { kind: 'prose', base: 'content.6', paragraphs: [0, 1] },
       { kind: 'explainer', id: 'amplitude-interference' },
       { kind: 'prose', base: 'content.7', paragraphs: [0, 1, 2], list: [0, 1, 2, 3, 4] },
@@ -91,7 +92,9 @@ export const blog: BlogPost[] = [
       { kind: 'prose', base: 'content.11', paragraphs: [0, 1] },
       { kind: 'chart', label: 'Classical search versus Grover', index: 3 },
       { kind: 'prose', base: 'content.12', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'explainer', id: 'quantum-fit' },
       { kind: 'prose', base: 'content.13', paragraphs: [0], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'pqc-timeline' },
       { kind: 'prose', base: 'content.14', list: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
       { kind: 'prose', base: 'content.15', paragraphs: [0, 1] },
     ],

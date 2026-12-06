@@ -42,6 +42,9 @@ export const EXPLAINER_IDS = [
   'quantum-stack',
   'hybrid-compute',
   'complexity-map',
+  'bell-circuit',
+  'quantum-fit',
+  'pqc-timeline',
 ] as const;
 export type ExplainerId = (typeof EXPLAINER_IDS)[number];
 
@@ -74,6 +77,9 @@ export const EXPLAINER_STEPS: Record<ExplainerId, number> = {
   'quantum-stack': 6,
   'hybrid-compute': 5,
   'complexity-map': 5,
+  'bell-circuit': 5,
+  'quantum-fit': 5,
+  'pqc-timeline': 4,
 };
 
 /**

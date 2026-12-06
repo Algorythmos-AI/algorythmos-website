@@ -163,6 +163,10 @@ the same rule as the copy.
       Engineering (a station taking modules) and Model Monitoring (a radar sweep); a holographic
       page on AI-Powered Websites. The container yard appears only on the Port Botany and logistics
       study pages and the Port Botany post. `src/data/sceneMap.test.ts` enforces the placement.
+- [x] **The quantum guide shows a cryostat, not a space station** (6 Dec 2026): `cryostat`, the
+      stacked cooling plates, coax lines and qubit chip of a superconducting machine, on
+      `quantum-computing-explained` only. Its related service would otherwise give it the platform
+      station. No words, no figures; the qubit glow changes no faster than once every 2.4 s.
 
 - [x] **Phones and tablets get the same motion as desktops** (decided by Sam Kalaliya, 11 Oct 2026):
       the homepage sphere animates on every device, and the 3D scene starts by itself after the page
@@ -500,9 +504,13 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
       built from Sam's draft, with no client claims and no statistics. Every chart is arithmetic, checked in code:
       digit counts of n², n³ and 2ⁿ; the exact outcome probabilities of a Bell pair and of two independent
       qubits; the binomial chance a majority of k runs is wrong at 2/3 per run (81 runs ≈ 0.1%); and N against
-      round(π/4·√N) Grover iterations. The five diagrams (`qubit-state`, `amplitude-interference`,
-      `quantum-stack`, `hybrid-compute`, `complexity-map`) are captioned as schematics; the class map shows
-      the proven containments and labels NP's relation to BQP as unknown. External facts, both re-checked
+      round(π/4·√N) Grover iterations. The eight diagrams (`qubit-state`, `amplitude-interference`,
+      `quantum-stack`, `hybrid-compute`, `complexity-map`, `bell-circuit`, `quantum-fit`, `pqc-timeline`)
+      are captioned as schematics; the class map shows the proven containments and labels NP's relation
+      to BQP as unknown. `bell-circuit`'s states are computed in `src/data/bellCircuit.test.ts`;
+      `quantum-fit` and `pqc-timeline` restate §12 and §13 only, and the timeline carries no dates but
+      the two below. The social card counts the post's own parts (13 sections, 8 diagrams, 4 charts)
+      and its two dates. External facts, both re-checked
       on 6 Dec 2026:
       - NIST approved FIPS 203, 204 and 205 on 13 Aug 2024 — https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved
       - ASD's ISM recommends ceasing traditional asymmetric cryptography by the end of 2030, and suggests a

@@ -1,0 +1,44 @@
+---
+/**
+ * The four application areas of section 12, each with the status the post gives it — no more.
+ * The last step points back to classical hardware for AI and data work (section 13).
+ */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.quantum-fit.labels.${name}`);
+const y0 = 22;
+const step = 56;
+const H = 44;
+---
+
+<svg class="ex-art" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  {/* 0–3: one row per area, with the status the post gives it */}
+  <g data-at="0">
+    <rect class="ex-node" x="16" y="22" width="568" height="44" rx="10"></rect>
+    <circle class="ex-ok-fill" cx="40" cy="44" r="7"></circle>
+    <text class="ex-label" x="58" y="49">{L('chem')}</text>
+    <text class="ex-sub" x="250" y="48">{L('chemStatus')}</text>
+  </g>
+  <g data-at="1">
+    <rect class="ex-node" x="16" y="78" width="568" height="44" rx="10"></rect>
+    <circle class="ex-warn" cx="40" cy="100" r="7"></circle>
+    <text class="ex-label" x="58" y="105">{L('crypto')}</text>
+    <text class="ex-sub" x="250" y="104">{L('cryptoStatus')}</text>
+  </g>
+  <g data-at="2">
+    <rect class="ex-node" x="16" y="134" width="568" height="44" rx="10"></rect>
+    <circle class="ex-chip" cx="40" cy="156" r="7"></circle>
+    <text class="ex-label" x="58" y="161">{L('optim')}</text>
+    <text class="ex-sub" x="250" y="160">{L('optimStatus')}</text>
+  </g>
+  <g data-at="3">
+    <rect class="ex-node" x="16" y="190" width="568" height="44" rx="10"></rect>
+    <circle class="ex-chip" cx="40" cy="212" r="7"></circle>
+    <text class="ex-label" x="58" y="217">{L('ml')}</text>
+    <text class="ex-sub" x="250" y="216">{L('mlStatus')}</text>
+  </g>
+
+  {/* 4: AI and data work stays on CPUs and GPUs */}
+  <rect class="ex-node-brand" data-at="4" x="16" y={y0 + 4 * step + 2} width="568" height={H} rx="10"></rect>
+  <text class="ex-sub" data-at="4" x="300" y={y0 + 4 * step + 2 + H / 2 + 4} text-anchor="middle">{L('classical')}</text>
+</svg>

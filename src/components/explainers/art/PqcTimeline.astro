@@ -1,0 +1,49 @@
+---
+/**
+ * Post-quantum migration in section 13: two dated anchors only (NIST FIPS 203–205, August 2024; the ASD's
+ * end-of-2030 recommendation), with the two undated actions drawn as a checklist, not points on the axis.
+ */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.pqc-timeline.labels.${name}`);
+const axisY = 74;
+const a = 90;
+const b = 510;
+---
+
+<svg class="ex-art" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ex-pqc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ex-arrow" d="M0 0 10 5 0 10z"></path>
+    </marker>
+  </defs>
+  <path class="ex-link" d={`M${a - 40} ${axisY}H${b + 44}`} marker-end="url(#ex-pqc-arrow)"></path>
+
+  {/* 0: NIST's standards, August 2024 */}
+  <circle class="ex-token" data-at="0" cx={a} cy={axisY} r="8"></circle>
+  <text class="ex-label" data-at="0" x={a} y={axisY - 20} text-anchor="middle">{L('nistDate')}</text>
+  <text class="ex-sub" data-at="0" x={a} y={axisY + 28} text-anchor="middle">{L('nistA')}</text>
+  <text class="ex-sub" data-at="0" x={a} y={axisY + 44} text-anchor="middle">FIPS 203–205</text>
+
+  {/* 1: the ASD's recommendation, end of 2030 */}
+  <circle class="ex-token-2" data-at="1" cx={b} cy={axisY} r="8"></circle>
+  <text class="ex-label" data-at="1" x={b} y={axisY - 20} text-anchor="middle">{L('asdDate')}</text>
+  <text class="ex-sub" data-at="1" x={b} y={axisY + 28} text-anchor="middle">{L('asdA')}</text>
+  <text class="ex-sub" data-at="1" x={b} y={axisY + 44} text-anchor="middle">{L('asdB')}</text>
+
+  {/* 2–3: what to do in between — a checklist, not dates */}
+  <path class="ex-grid ex-dash" data-at="2" d={`M${a} ${axisY + 62}V${axisY + 72}H${b}V${axisY + 62}`}></path>
+  <text class="ex-sub" data-at="2" x={(a + b) / 2} y={axisY + 92} text-anchor="middle">{L('between')}</text>
+  <g data-at="2">
+    <rect class="ex-node-brand" x="40" y="182" width="520" height="44" rx="10"></rect>
+    <rect class="ex-node" x="58" y="194" width="20" height="20" rx="4"></rect>
+    <path class="ex-ok" d="M62 204l5 5 8 -10"></path>
+    <text class="ex-sub" x="94" y="209">{L('inventory')}</text>
+  </g>
+  <g data-at="3">
+    <rect class="ex-node-brand" x="40" y="238" width="520" height="44" rx="10"></rect>
+    <rect class="ex-node" x="58" y="250" width="20" height="20" rx="4"></rect>
+    <path class="ex-ok" d="M62 260l5 5 8 -10"></path>
+    <text class="ex-sub" x="94" y="265">{L('longLived')}</text>
+  </g>
+</svg>
