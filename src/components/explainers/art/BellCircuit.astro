@@ -1,0 +1,65 @@
+---
+/**
+ * The two-gate circuit that makes a Bell pair: H on the first qubit, then CNOT from it onto the second.
+ * The state after each gate is exact; measuring gives 00 or 11, half the time each (chart 1 in the post).
+ */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.bell-circuit.labels.${name}`);
+const wireA = 96;
+const wireB = 176;
+const x0 = 70;
+const x1 = 500;
+const hX = 160;
+const cX = 280;
+const mX = 390;
+const G = 44;
+const stateY = 252;
+/* Where each state is read: after the start, after H, after CNOT. */
+const cols = [112, 222, 338];
+---
+
+<svg class="ex-art" viewBox="0 0 560 300" aria-hidden="true" focusable="false">
+  {/* The two wires every step runs along */}
+  <path class="ex-link" d={`M${x0} ${wireA}H${x1}`}></path>
+  <path class="ex-link" d={`M${x0} ${wireB}H${x1}`}></path>
+
+  {/* 0: both qubits start in |0⟩ */}
+  <text class="ex-sub" data-at="0" x={x0} y={wireA - 26}>{L('qubitA')}</text>
+  <text class="ex-sub" data-at="0" x={x0} y={wireB - 26}>{L('qubitB')}</text>
+  <text class="ex-label" data-at="0" x={x0 - 8} y={wireA + 5} text-anchor="end">|0⟩</text>
+  <text class="ex-label" data-at="0" x={x0 - 8} y={wireB + 5} text-anchor="end">|0⟩</text>
+  <path class="ex-grid ex-dash" data-at="0" d={`M${cols[0]} ${wireA - 14}V${stateY - 20}`}></path>
+  <text class="ex-sub" data-at="0" x={cols[0]} y={stateY} text-anchor="middle">|00⟩</text>
+
+  {/* 1: H puts qubit A into an equal superposition */}
+  <rect class="ex-node-brand" data-at="1" x={hX - G / 2} y={wireA - G / 2} width={G} height={G} rx="8"></rect>
+  <text class="ex-label" data-at="1" x={hX} y={wireA + 5} text-anchor="middle">H</text>
+  <path class="ex-grid ex-dash" data-at="1" d={`M${cols[1]} ${wireA - 14}V${stateY - 44}`}></path>
+  <text class="ex-sub" data-at="1" x={cols[1]} y={stateY - 28} text-anchor="middle">(|00⟩ + |10⟩) / √2</text>
+
+  {/* 2: CNOT flips qubit B when qubit A is 1 — the Bell pair */}
+  <path class="ex-flow" data-at="2" d={`M${cX} ${wireA}V${wireB + 14}`}></path>
+  <circle class="ex-token" data-at="2" cx={cX} cy={wireA} r="7"></circle>
+  <circle class="ex-node-brand" data-at="2" cx={cX} cy={wireB} r="14"></circle>
+  <path class="ex-flow" data-at="2" d={`M${cX - 14} ${wireB}H${cX + 14}M${cX} ${wireB - 14}V${wireB + 14}`}></path>
+  <text class="ex-sub" data-at="2" x={cX + 22} y={wireA - 12}>CNOT</text>
+  <path class="ex-grid ex-dash" data-at="2" d={`M${cols[2]} ${wireA - 14}V${stateY - 20}`}></path>
+  <text class="ex-label" data-at="2" x={cols[2]} y={stateY} text-anchor="middle">(|00⟩ + |11⟩) / √2</text>
+
+  {/* 3: measuring both gives 00 or 11, each with probability 1/2 */}
+  {[wireA, wireB].map((y) => (
+    <g data-at="3">
+      <rect class="ex-node" x={mX - G / 2} y={y - G / 2} width={G} height={G} rx="8"></rect>
+      <path class="ex-link" d={`M${mX - 13} ${y + 8}a13 13 0 0 1 26 0`}></path>
+      <path class="ex-flow-2" d={`M${mX} ${y + 8}l9 -13`}></path>
+    </g>
+  ))}
+  <rect class="ex-node-brand" data-at="3" x="430" y={stateY - 34} width="104" height="52" rx="10"></rect>
+  <text class="ex-label" data-at="3" x="482" y={stateY - 10} text-anchor="middle">00 / 11</text>
+  <text class="ex-sub" data-at="3" x="482" y={stateY + 8} text-anchor="middle">{L('half')}</text>
+
+  {/* 4: the two results always agree — that correlation is entanglement */}
+  <path class="ex-flow-2" data-at="4" d={`M${mX + 30} ${wireA}C${mX + 62} ${wireA} ${mX + 62} ${wireB} ${mX + 30} ${wireB}`}></path>
+  <text class="ex-sub" data-at="4" x={mX + 64} y={(wireA + wireB) / 2 + 4}>{L('agree')}</text>
+</svg>

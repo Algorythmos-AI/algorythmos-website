@@ -63,7 +63,7 @@ describe('sceneFor — themes follow the page (docs/COPY_CLAIMS_SIGNOFF.md §3g)
   it('a study or post shows the scene of the service that leads it', () => {
     /* The explicit choices at the top of sceneMap.ts; every other article follows its lead. */
     const explicit = [
-      'financial-compliance', 'port-botany-ai-ml', 'model-monitoring-logistics', 'dram-4f2-cell-architecture', 'why-memory-density-matters-for-ai',
+      'financial-compliance', 'port-botany-ai-ml', 'model-monitoring-logistics', 'dram-4f2-cell-architecture', 'why-memory-density-matters-for-ai', 'quantum-computing-explained',
       'gdpr-ai', 'eu-ai-act-gdpr-sme-roadmap', 'port-botany-document-flows',
       'choosing-ai-consultancy-sydney', 'ai-consultancy-australia', 'mbsc-australia-partnership',
     ];
@@ -93,6 +93,13 @@ describe('sceneFor — themes follow the page (docs/COPY_CLAIMS_SIGNOFF.md §3g)
     const array = ARTICLES.filter((a) => a.scene.id === 'memory-array').map((a) => a.slug);
     expect(array.sort()).toEqual(['dram-4f2-cell-architecture', 'why-memory-density-matters-for-ai']);
     expect(serviceSlugs.map((s) => sceneFor('service', s).id)).not.toContain('memory-array');
+  });
+
+  it('the cryostat belongs to the quantum guide only, which never gets the space station', () => {
+    const cryo = ARTICLES.filter((a) => a.scene.id === 'cryostat').map((a) => a.slug);
+    expect(cryo).toEqual(['quantum-computing-explained']);
+    expect(sceneFor('post', 'quantum-computing-explained')).toEqual({ id: 'cryostat' });
+    expect(serviceSlugs.map((s) => sceneFor('service', s).id)).not.toContain('cryostat');
   });
 
   it('PDF Algo Pro gets pages doing what the app does, not the scanning overlay', () => {

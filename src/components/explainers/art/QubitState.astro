@@ -1,0 +1,60 @@
+---
+/** A classical bit beside a qubit: basis states, a superposition, its two probabilities, and a measurement that returns one bit. */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.qubit-state.labels.${name}`);
+/** Bloch-style circle; the state sits 45° from |0⟩, so P(0) = cos²(22.5°) ≈ 85% and P(1) ≈ 15%. */
+const cx = 300;
+const cy = 150;
+const r = 78;
+const tip = { x: cx + r * Math.SQRT1_2, y: cy - r * Math.SQRT1_2 };
+const barBase = 210;
+const barMax = 120;
+const p0 = Math.cos(Math.PI / 8) ** 2;
+const p1 = 1 - p0;
+---
+
+<svg class="ex-art" viewBox="0 0 560 300" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ex-qubit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ex-arrow-brand" d="M0 0 10 5 0 10z"></path>
+    </marker>
+  </defs>
+
+  {/* 0: a classical bit is exactly one of two values */}
+  <text class="ex-label" data-at="0" x="95" y="48" text-anchor="middle">{L('bit')}</text>
+  <rect class="ex-node-brand" data-at="0" x="40" y="70" width="48" height="48" rx="8"></rect>
+  <rect class="ex-node" data-at="0" x="102" y="70" width="48" height="48" rx="8"></rect>
+  <text class="ex-label" data-at="0" x="64" y="100" text-anchor="middle">0</text>
+  <text class="ex-label" data-at="0" x="126" y="100" text-anchor="middle">1</text>
+  <text class="ex-sub" data-at="0" x="95" y="142" text-anchor="middle">{L('oneValue')}</text>
+
+  {/* 1: a qubit has two basis states, |0⟩ at the top and |1⟩ at the bottom */}
+  <text class="ex-label" data-at="1" x={cx} y="48" text-anchor="middle">{L('qubit')}</text>
+  <circle class="ex-node" data-at="1" cx={cx} cy={cy} r={r}></circle>
+  <ellipse class="ex-grid ex-dash" data-at="1" cx={cx} cy={cy} rx={r} ry="20"></ellipse>
+  <circle class="ex-token-2" data-at="1" cx={cx} cy={cy - r} r="4"></circle>
+  <circle class="ex-token-2" data-at="1" cx={cx} cy={cy + r} r="4"></circle>
+  <text class="ex-sub" data-at="1" x={cx + 12} y={cy - r - 4}>|0⟩</text>
+  <text class="ex-sub" data-at="1" x={cx + 12} y={cy + r + 14}>|1⟩</text>
+
+  {/* 2: a superposition points between them */}
+  <path class="ex-flow" data-at="2" d={`M${cx} ${cy}L${tip.x} ${tip.y}`} marker-end="url(#ex-qubit-arrow)"></path>
+  <circle class="ex-token" data-at="2" cx={cx} cy={cy} r="4"></circle>
+  <text class="ex-sub" data-at="2" x={tip.x + 8} y={tip.y - 6}>{L('superposition')}</text>
+
+  {/* 3: the amplitudes set the odds of each result */}
+  <text class="ex-sub" data-at="3" x="482" y="48" text-anchor="middle">{L('odds')}</text>
+  <rect class="ex-node-brand" data-at="3" x="440" y={barBase - barMax * p0} width="34" height={barMax * p0} rx="4"></rect>
+  <rect class="ex-node-brand" data-at="3" x="490" y={barBase - barMax * p1} width="34" height={barMax * p1} rx="4"></rect>
+  <text class="ex-sub" data-at="3" x="457" y={barBase - barMax * p0 - 6} text-anchor="middle">85%</text>
+  <text class="ex-sub" data-at="3" x="507" y={barBase - barMax * p1 - 6} text-anchor="middle">15%</text>
+  <path class="ex-grid" data-at="3" d={`M430 ${barBase}H534`}></path>
+  <text class="ex-sub" data-at="3" x="457" y={barBase + 16} text-anchor="middle">0</text>
+  <text class="ex-sub" data-at="3" x="507" y={barBase + 16} text-anchor="middle">1</text>
+
+  {/* 4: measuring returns one ordinary bit, and the superposition is gone */}
+  <rect class="ex-node-brand" data-at="4" x="440" y="244" width="84" height="38" rx="8"></rect>
+  <text class="ex-label" data-at="4" x="482" y="268" text-anchor="middle">0</text>
+  <text class="ex-sub" data-at="4" x="420" y="268" text-anchor="end">{L('measure')}</text>
+</svg>

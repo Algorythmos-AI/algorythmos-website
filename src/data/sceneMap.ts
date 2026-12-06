@@ -50,6 +50,9 @@ const POST_SCENES: Record<string, SceneRef> = {
   'port-botany-document-flows': { id: 'port-yard' },
   // The companion to the DRAM report shares its picture.
   'why-memory-density-matters-for-ai': { id: 'memory-array' },
+  // A quantum computing guide: the cryostat itself. Its related service (platform engineering)
+  // would put a space station here, which §3g rules out. Off switch: { id: 'globe' }.
+  'quantum-computing-explained': { id: 'cryostat' },
 };
 
 /* A service's own scene. It is shown on the service page and on the studies and

@@ -1,0 +1,63 @@
+---
+/**
+ * One run on a superconducting quantum computer: a classical computer prepares the job, a compiler
+ * turns it into pulses, the processor runs inside a cryostat, readout turns signals into bits, and
+ * classical post-processing turns many runs into an answer.
+ */
+import { asLocale, useTranslations } from '@/i18n';
+const t = useTranslations(asLocale(Astro.currentLocale));
+const L = (name: string) => t(`explainers.quantum-stack.labels.${name}`);
+const W = 120;
+const H = 50;
+const xs = [12, 152, 292, 432];
+const top = 54;
+const bottom = 196;
+const mid = (x: number) => x + W / 2;
+---
+
+<svg class="ex-art" viewBox="0 0 564 300" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ex-stack-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ex-arrow" d="M0 0 10 5 0 10z"></path>
+    </marker>
+  </defs>
+
+  {/* The frame every run passes through */}
+  {xs.map((x) => <rect class="ex-node" x={x} y={top} width={W} height={H} rx="10"></rect>)}
+  {xs.map((x) => <rect class="ex-node" x={x} y={bottom} width={W} height={H} rx="10"></rect>)}
+  {xs.slice(1).map((x) => <path class="ex-link" d={`M${x - 18} ${top + H / 2}H${x - 3}`} marker-end="url(#ex-stack-arrow)"></path>)}
+  {xs.slice(0, 3).map((x) => <path class="ex-link" d={`M${x + W + 18} ${bottom + H / 2}H${x + W + 3}`} marker-end="url(#ex-stack-arrow)"></path>)}
+  <path class="ex-link" d={`M${mid(xs[3])} ${top + H}V${bottom - 18}`} marker-end="url(#ex-stack-arrow)"></path>
+
+  {/* 0: the user's program and the classical computer that prepares it */}
+  <rect class="ex-node-brand" data-at="0" x={xs[0]} y={top} width={W} height={H} rx="10"></rect>
+  <rect class="ex-node-brand" data-at="0" x={xs[1]} y={top} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[0])} y={top + 30} text-anchor="middle">{L('app')}</text>
+  <text class="ex-sub" x={mid(xs[1])} y={top + 30} text-anchor="middle">{L('classical')}</text>
+
+  {/* 1: the compiler maps the circuit onto the chip's own gates and wiring */}
+  <rect class="ex-node-brand" data-at="1" x={xs[2]} y={top} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[2])} y={top + 30} text-anchor="middle">{L('compiler')}</text>
+
+  {/* 2: control electronics turn each gate into a timed microwave pulse */}
+  <rect class="ex-node-brand" data-at="2" x={xs[3]} y={top} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[3])} y={top + 30} text-anchor="middle">{L('control')}</text>
+  <path class="ex-flow-2" data-at="2" d={`M${mid(xs[3]) + 14} ${top + H + 12}q5 -8 10 0t10 0 10 0 10 0`}></path>
+
+  {/* 3: the processor runs inside a cryostat, close to absolute zero */}
+  <rect class="ex-grid ex-dash" data-at="3" x={xs[3] - 8} y={bottom - 12} width={W + 16} height={H + 40} rx="14"></rect>
+  <rect class="ex-node-brand" data-at="3" x={xs[3]} y={bottom} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[3])} y={bottom + 30} text-anchor="middle">{L('qpu')}</text>
+  <text class="ex-sub" data-at="3" x={mid(xs[3])} y={bottom + H + 22} text-anchor="middle">{L('cryostat')}</text>
+
+  {/* 4: readout turns each qubit's signal into a 0 or a 1 */}
+  <rect class="ex-node-brand" data-at="4" x={xs[2]} y={bottom} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[2])} y={bottom + 30} text-anchor="middle">{L('readout')}</text>
+  {[0, 1, 0, 1, 1].map((b, i) => <rect class={b ? 'ex-chip-done' : 'ex-chip'} data-at="4" x={xs[2] + 22 + i * 16} y={bottom + H + 12} width="10" height="10" rx="2"></rect>)}
+
+  {/* 5: classical post-processing turns many runs into one answer */}
+  <rect class="ex-node-brand" data-at="5" x={xs[1]} y={bottom} width={W} height={H} rx="10"></rect>
+  <rect class="ex-node-brand" data-at="5" x={xs[0]} y={bottom} width={W} height={H} rx="10"></rect>
+  <text class="ex-sub" x={mid(xs[1])} y={bottom + 30} text-anchor="middle">{L('postprocess')}</text>
+  <text class="ex-label" x={mid(xs[0])} y={bottom + 30} text-anchor="middle">{L('answer')}</text>
+</svg>

@@ -3,6 +3,7 @@
   "identicalOk": [
     "about.stats.foundedValue",
     "blogDetail.author.name",
+    "explainers.quantum-fit.labels.optim",
     "blogDetail.posts.llmsecops.grid.cards.3.title",
     "caseStudyDetail.studies.healthcare-burden.charts.retention.verbalNotes",
     "caseStudyDetail.studies.healthcare-burden.charts.timeDist.documentation",
@@ -62,6 +63,8 @@
     "Internet",
     "Kao",
     "Physics",
+    "Bell",
+    "Grover",
     "Science",
     "Semiconductor",
     "Suncatcher",

@@ -179,6 +179,53 @@ export const blogCharts: Record<string, ChartDef[]> = {
       ],
     },
   ],
+  // ── Quantum computing explained ─────────────────────────────────────────
+  // Every series is arithmetic, not a measurement: digit counts of n², n³ and 2ⁿ; the exact
+  // outcome probabilities of a Bell pair and of two independent qubits in equal superposition;
+  // the binomial chance that a majority vote over k runs is wrong when each run is right with
+  // probability 2/3; and N against round(π/4·√N) Grover iterations. Placed inline by index.
+  'quantum-computing-explained': [
+    {
+      type: 'line',
+      titleKey: keys('quantum-computing-explained', 0).title,
+      captionKey: keys('quantum-computing-explained', 0).caption,
+      labelKeys: labelKeys('quantum-computing-explained', 0, 10),
+      datasets: [
+        { labelKey: keys('quantum-computing-explained', 0).series(0), data: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5] },
+        { labelKey: keys('quantum-computing-explained', 0).series(1), data: [4, 4, 5, 5, 6, 6, 6, 6, 6, 7] },
+        { labelKey: keys('quantum-computing-explained', 0).series(2), data: [4, 7, 10, 13, 16, 19, 22, 25, 28, 31] },
+      ],
+    },
+    {
+      type: 'bar',
+      titleKey: keys('quantum-computing-explained', 1).title,
+      captionKey: keys('quantum-computing-explained', 1).caption,
+      labelKeys: labelKeys('quantum-computing-explained', 1, 4),
+      datasets: [
+        { labelKey: keys('quantum-computing-explained', 1).series(0), data: [50, 0, 0, 50] },
+        { labelKey: keys('quantum-computing-explained', 1).series(1), data: [25, 25, 25, 25] },
+      ],
+    },
+    {
+      type: 'line',
+      titleKey: keys('quantum-computing-explained', 2).title,
+      captionKey: keys('quantum-computing-explained', 2).caption,
+      labelKeys: labelKeys('quantum-computing-explained', 2, 11),
+      datasets: [
+        { labelKey: keys('quantum-computing-explained', 2).series(0), data: [33.33, 12.21, 5.57, 2.7, 1.35, 0.69, 0.36, 0.19, 0.1, 0.05, 0.03] },
+      ],
+    },
+    {
+      type: 'line',
+      titleKey: keys('quantum-computing-explained', 3).title,
+      captionKey: keys('quantum-computing-explained', 3).caption,
+      labelKeys: labelKeys('quantum-computing-explained', 3, 10),
+      datasets: [
+        { labelKey: keys('quantum-computing-explained', 3).series(0), data: [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000] },
+        { labelKey: keys('quantum-computing-explained', 3).series(1), data: [25, 35, 43, 50, 56, 61, 66, 70, 75, 79] },
+      ],
+    },
+  ],
 };
 
 export const getBlogCharts = (slug: string): ChartDef[] => blogCharts[slug] ?? [];

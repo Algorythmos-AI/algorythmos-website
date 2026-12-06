@@ -37,6 +37,14 @@ const ART: Record<string, string> = {
   'qual-ladder': 'QualLadder',
   'explore-flow': 'ExploreFlow',
   'pilot-roadmap': 'PilotRoadmap',
+  'qubit-state': 'QubitState',
+  'amplitude-interference': 'AmplitudeInterference',
+  'quantum-stack': 'QuantumStack',
+  'hybrid-compute': 'HybridCompute',
+  'complexity-map': 'ComplexityMap',
+  'bell-circuit': 'BellCircuit',
+  'quantum-fit': 'QuantumFit',
+  'pqc-timeline': 'PqcTimeline',
 };
 const art = (id: string) =>
   readFileSync(fileURLToPath(new URL(`../components/explainers/art/${ART[id]}.astro`, import.meta.url)), 'utf-8');

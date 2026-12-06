@@ -55,6 +55,7 @@ const SCENE_PAGES: [scene: string, path: string][] = [
   ['holo-site', '/services/ai-websites'],
   ['port-yard', '/case-studies/port-botany-ai-ml'],
   ['memory-array', '/case-studies/dram-4f2-cell-architecture'],
+  ['cryostat', '/blog/quantum-computing-explained'],
   ['scan', '/case-studies/manufacturing-docs'],
   ['globe', '/about'],
   ['globe', '/contact'],

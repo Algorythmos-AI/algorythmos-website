@@ -14,6 +14,7 @@
  * referenced in the legacy detail page have no index entry — excluded to avoid
  * orphan/404 pages).
  */
+import type { ExplainerId } from './explainers';
 
 /** One renderable block within a post body. */
 export type BlogBlock =
@@ -29,8 +30,14 @@ export type BlogBlock =
       /** Sub-key holding the list items (default `list`; pulse uses `points`). */
       listKey?: string;
     }
-  /** Marks where a post has charts; BlogPostPage skips it inline and renders the post's charts (src/data/blogCharts.ts) once, after the prose. */
-  | { kind: 'chart'; label: string };
+  /**
+   * Marks where a post has charts. Without `index`, BlogPostPage skips it inline and renders the
+   * post's charts (src/data/blogCharts.ts) once, after the prose. With `index`, that one chart is
+   * drawn here, in the flow of the text, and left out of the list after the prose.
+   */
+  | { kind: 'chart'; label: string; index?: number }
+  /** A step-through diagram (src/data/explainers.ts), drawn in the flow of the text. */
+  | { kind: 'explainer'; id: ExplainerId };
 
 export interface BlogPost {
   slug: string;
@@ -50,6 +57,48 @@ export interface BlogPost {
 }
 
 export const blog: BlogPost[] = [
+  {
+    slug: 'quantum-computing-explained',
+    postIndex: 24,
+    date: '2026-12-06',
+    // A teaching guide: eight step-through diagrams and four charts, placed in the flow of the text.
+    // Every chart is arithmetic; the only external facts are the NIST and ASD items in section 13
+    // (docs/COPY_CLAIMS_SIGNOFF.md §6).
+    mentions: [
+      { name: 'National Institute of Standards and Technology', url: 'https://www.nist.gov' },
+      { name: 'Australian Signals Directorate', url: 'https://www.asd.gov.au' },
+    ],
+    body: [
+      { kind: 'prose', base: 'content.0', paragraphs: [0, 1] },
+      { kind: 'prose', base: 'content.1', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'prose', base: 'content.2', paragraphs: [0, 1, 2], list: [0, 1, 2] },
+      { kind: 'chart', label: 'Digits in the step count', index: 0 },
+      { kind: 'prose', base: 'content.3', paragraphs: [0, 1], list: [0, 1, 2] },
+      { kind: 'explainer', id: 'qubit-state' },
+      { kind: 'prose', base: 'content.4', paragraphs: [0, 1] },
+      { kind: 'chart', label: 'Bell pair versus independent qubits', index: 1 },
+      { kind: 'prose', base: 'content.5', paragraphs: [0], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'bell-circuit' },
+      { kind: 'prose', base: 'content.6', paragraphs: [0, 1] },
+      { kind: 'explainer', id: 'amplitude-interference' },
+      { kind: 'prose', base: 'content.7', paragraphs: [0, 1, 2], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'quantum-stack' },
+      { kind: 'prose', base: 'content.8', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'explainer', id: 'hybrid-compute' },
+      { kind: 'prose', base: 'content.9', paragraphs: [0, 1], list: [0, 1, 2] },
+      { kind: 'chart', label: 'Majority-vote error', index: 2 },
+      { kind: 'prose', base: 'content.10', paragraphs: [0, 1], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'complexity-map' },
+      { kind: 'prose', base: 'content.11', paragraphs: [0, 1] },
+      { kind: 'chart', label: 'Classical search versus Grover', index: 3 },
+      { kind: 'prose', base: 'content.12', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'explainer', id: 'quantum-fit' },
+      { kind: 'prose', base: 'content.13', paragraphs: [0], list: [0, 1, 2, 3, 4] },
+      { kind: 'explainer', id: 'pqc-timeline' },
+      { kind: 'prose', base: 'content.14', list: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      { kind: 'prose', base: 'content.15', paragraphs: [0, 1] },
+    ],
+  },
   {
     slug: 'why-memory-density-matters-for-ai',
     postIndex: 23,

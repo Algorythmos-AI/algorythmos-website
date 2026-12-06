@@ -76,6 +76,11 @@ export const serviceRelated: Record<string, RelatedRef[]> = {
 
 /** Blog post → the service it supports + sibling posts. */
 export const blogRelated: Record<string, RelatedRef[]> = {
+  'quantum-computing-explained': [
+    { type: 'service', slug: 'ai-platform-engineering' },
+    { type: 'blog', slug: 'why-memory-density-matters-for-ai' },
+    { type: 'blog', slug: 'llmsecops' },
+  ],
   'mbsc-australia-partnership': [
     { type: 'case-study', slug: 'ai-in-mining-mbsc' },
     { type: 'partner', slug: 'mbsc-australia-ai' },

@@ -27,7 +27,7 @@ const CARD_ART: Record<string, string> = {
   'where-ai-runs-fibre-satellite-orbit': './src/assets/og/art-signals.png',
 };
 
-/** Case studies whose card is a finished image, one per locale, because its text is part of the picture. */
+/** Case studies and posts whose card is a finished image, one per locale, because its text is part of the picture. */
 const CARD_FULL: Record<string, Record<string, string>> = {
   'signals-fibre-satellites-orbital-compute': {
     'au-en': './src/assets/og/card-signals-en.png',
@@ -40,6 +40,11 @@ const CARD_FULL: Record<string, Record<string, string>> = {
   'ai-in-mining-mbsc': {
     'au-en': './src/assets/og/card-mining-en.png',
     'fr-fr': './src/assets/og/card-mining-fr.png',
+  },
+  // A post, not a study: the same lookup covers both.
+  'quantum-computing-explained': {
+    'au-en': './src/assets/og/card-quantum-en.png',
+    'fr-fr': './src/assets/og/card-quantum-fr.png',
   },
 };
 
@@ -81,7 +86,7 @@ function buildPages(): Record<string, OGPage> {
       pages[ogKey(localizePath(loc, `/blog/${post.slug}`))] = {
         title: t(`blogDetail.posts.${post.slug}.title`),
         description: t(`blogDetail.posts.${post.slug}.meta`),
-        ...(CARD_ART[post.slug] ? { art: CARD_ART[post.slug] } : {}),
+        ...(CARD_FULL[post.slug]?.[loc] ? { card: CARD_FULL[post.slug][loc] } : CARD_ART[post.slug] ? { art: CARD_ART[post.slug] } : {}),
       };
     }
 

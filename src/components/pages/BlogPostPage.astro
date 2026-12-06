@@ -8,6 +8,7 @@ import { getPost } from '@/data/blog';
 import { getBlogCharts } from '@/data/blogCharts';
 import { localizeChart } from '@/lib/localizeChart';
 import Chart from '@/components/islands/Chart';
+import Explainer from '@/components/explainers/Explainer.astro';
 import { breadcrumb, SITE, ORG_ID, FOUNDER_ID, ogImageUrl, isoDateTime } from '@/seo/schema';
 import { bookingUrl } from '@/lib/links';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
@@ -26,6 +27,9 @@ const t = useTranslations(locale);
 
 /** Real charts harvested from the legacy layouts, keyed by slug — localized per locale. */
 const charts = getBlogCharts(post.slug).map((c) => localizeChart(t, c));
+/** Charts a post places inline (`{ kind: 'chart', index }`) are drawn there and left out of the list after the prose. */
+const inlineCharts = new Set(post.body.flatMap((b) => (b.kind === 'chart' && b.index !== undefined ? [b.index] : [])));
+const trailingCharts = charts.filter((_, i) => !inlineCharts.has(i));
 const path = `/blog/${post.slug}`;
 const abs = (p: string) => SITE + localizePath(locale, p);
 const ogImg = ogImageUrl(localizePath(locale, path));
@@ -119,8 +123,29 @@ const faqLd = faqs.length
       </div>
 
       {post.body.map((block, i) => {
-        // Chart placeholder blocks render once, after the prose (below) — skip here to avoid duplication.
-        if (block.kind === 'chart') return null;
+        if (block.kind === 'explainer') {
+          return (
+            <div data-reveal class="mt-10">
+              <Explainer id={block.id} layout="stacked" />
+            </div>
+          );
+        }
+        if (block.kind === 'chart') {
+          // Unplaced chart markers render once, after the prose (below) — skip here to avoid duplication.
+          const c = block.index !== undefined ? charts[block.index] : undefined;
+          if (!c) return null;
+          return (
+            <figure data-reveal class="mt-10 rounded-2xl border border-line glass p-5">
+              <figcaption>
+                <h3 class="text-base font-semibold text-ink">{c.title}</h3>
+                {c.caption && <p class="mt-1 text-sm text-ink-muted">{c.caption}</p>}
+              </figcaption>
+              <div class="mt-4">
+                <Chart client:visible type={c.type} data={c.data} title={c.title} height={320} />
+              </div>
+            </figure>
+          );
+        }
         const { heading, paras, items } = resolveProse(block.base, block.paragraphs, block.list, block.listKey);
         return (
           <div data-reveal style={`--reveal-delay: ${i * 60}ms`} class="mt-12 first:mt-0">
@@ -142,9 +167,9 @@ const faqLd = faqs.length
         );
       })}
 
-      {charts.length > 0 && (
+      {trailingCharts.length > 0 && (
         <div data-reveal class="mt-12 space-y-8">
-          {charts.map((c) => (
+          {trailingCharts.map((c) => (
             <figure class="rounded-2xl border border-line glass p-5">
               <figcaption>
                 <h3 class="text-base font-semibold text-ink">{c.title}</h3>
