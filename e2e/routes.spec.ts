@@ -30,7 +30,14 @@ test('no route throws, logs an error, or leaves a scene loading', async ({ page,
   page.on('requestfailed', (req) => {
     const url = req.url();
     // Same-origin assets only: a blocked third-party beacon is not this site failing.
-    if (url.startsWith(baseURL!)) problems.push(`${current} — request failed: ${url}`);
+    if (!url.startsWith(baseURL!)) return;
+    // The loop navigates as soon as a scene settles, which cancels idle-time chunk
+    // fetches still in flight. Playwright 1.65 reports those as net::ERR_ABORTED;
+    // they are the test leaving the page, not the site failing. A missing file is a
+    // completed 404 response (not a failed request), and every other error still counts.
+    const error = req.failure()?.errorText ?? '';
+    if (error === 'net::ERR_ABORTED') return;
+    problems.push(`${current} — request failed: ${url} [${error}]`);
   });
 
   let withScene = 0;
