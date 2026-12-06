@@ -27,7 +27,10 @@ export const ENGINE_CHUNK_RE = /^scene3d-engine\.[\w-]+\.js$/;
    Approved cap: the larger figure + 10%. */
 export const ENGINE_LIMIT_KB = 620;
 export const HOME_PAGES = ['au-en/index.html', 'fr-fr/index.html'];
-export const HOME_FIRST_LOAD_LIMIT_KB = 46;
+/* Raised 46 → 47 in Dec 2026: astro 7.4.14 (a security release) adds 348 bytes to
+   its own ClientRouter and preload helper, which left the homepage at 46.33 kB.
+   None of the growth is this site's code. */
+export const HOME_FIRST_LOAD_LIMIT_KB = 47;
 
 const HTML_CHUNK_RE = /\/_astro\/([^"'()\s<>]+\.js)/g;
 /* `import x from "./a.js"`, `import "./a.js"` and `export … from "./a.js"`, as the

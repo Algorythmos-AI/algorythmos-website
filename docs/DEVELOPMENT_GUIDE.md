@@ -98,7 +98,7 @@ npm run lint && npm run check && npm run i18n:check && npm run health:check \
 | `seo:check` | One title/description/canonical per page; root pages canonicalise to `/au-en`; 3 hreflang incl. `x-default`; OG/Twitter tags; NAP consistency with `business.ts`; sitemap URLs self-canonical; RSS validity |
 | `link:check` | Every internal link resolves in `dist/` |
 | `keys:check` | No raw translation keys leaked into HTML |
-| `perf` | Bundle gate: no chunk over 200 kB (3D engine: 620 kB, one file, never loaded up front); homepage first-load JS ≤ 46 kB |
+| `perf` | Bundle gate: no chunk over 200 kB (3D engine: 620 kB, one file, never loaded up front); homepage first-load JS ≤ 47 kB |
 | Playwright | Chromium + WebKit + Firefox: consoles, FR locale, SEO/marketing flows, axe accessibility, motion and navigation state, 3D scenes and their fallbacks, the production CSP |
 | `lh-check --strict` | Mobile Lighthouse: LCP < 2.5 s (3.0 s on CI runners), CLS < 0.1, TBT < 300 ms |
 
