@@ -514,7 +514,11 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
       on 6 Dec 2026:
       - NIST approved FIPS 203, 204 and 205 on 13 Aug 2024 — https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved
       - ASD's ISM recommends ceasing traditional asymmetric cryptography by the end of 2030, and suggests a
-        cryptographic bill of materials — https://www.cyber.gov.au/business-government/secure-design/planning-post-quantum-cryptography
+        cryptographic bill of materials — https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography
+        (the older `/business-government/secure-design/…` address now redirects here)
+      - Both are listed on the page itself under "Sources" (6 Dec 2026), from
+        `blogDetail.posts.quantum-computing-explained.sources.*`; `src/data/blogSources.test.ts` keeps
+        EN and FR citing the same URLs.
 - [ ] **Sam to confirm** the post's framing of complexity theory (P vs BPP vs BQP) reads correctly for students.
 
 ---
