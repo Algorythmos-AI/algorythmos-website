@@ -178,7 +178,7 @@ re-captured. Engine and loader changes do not.
   about 553 kB (136 kB gzip): the renderer alone is 510 kB and does not tree-shake, so
   new imports from three cost little. Post-processing passes and loaders are the things
   that would move it.
-- Homepage first-load JavaScript is capped at 46 kB. The bootstrap is about 4.5 kB of that.
+- Homepage first-load JavaScript is capped at 47 kB. The bootstrap is about 4.5 kB of that.
 - A scene's own chunk should stay under 15 kB. Stills: 960 px under 150 kB, 480 px under 60 kB.
 
 ## Switching it all off
