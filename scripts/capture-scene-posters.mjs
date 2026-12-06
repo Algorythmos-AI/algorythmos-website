@@ -59,6 +59,7 @@ const HOSTS = {
   'holo-site': '/au-en/services/ai-websites',
   'port-yard': '/au-en/case-studies/port-botany-ai-ml',
   'memory-array': '/au-en/case-studies/dram-4f2-cell-architecture',
+  'cryostat': '/au-en/blog/quantum-computing-explained',
 };
 const sceneOf = (key) => key.split('@')[0];
 

@@ -25,4 +25,5 @@ export const scenes = {
   'holo-site': () => import('./scenes/holo-site'),
   'port-yard': () => import('./scenes/port-yard'),
   'memory-array': () => import('./scenes/memory-array'),
+  'cryostat': () => import('./scenes/cryostat'),
 } satisfies Record<SceneId, () => Promise<SceneModule>>;

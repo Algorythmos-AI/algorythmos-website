@@ -44,6 +44,8 @@ export const SCENE_IDS = [
   'port-yard',
   // The DRAM evidence report:
   'memory-array',
+  // The quantum computing guide:
+  'cryostat',
 ] as const;
 export type SceneId = (typeof SCENE_IDS)[number];
 
