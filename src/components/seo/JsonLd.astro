@@ -1,9 +1,14 @@
 ---
-/** Server-rendered JSON-LD with safe `<` escaping (prevents </script> breakout). */
+/**
+ * Server-rendered JSON-LD with safe `<` escaping (prevents </script> breakout).
+ * `withContext` adds the schema.org `@context` to any top-level node that lacks it,
+ * so a bare node (e.g. from `imageObject()`) is never emitted without meaning.
+ */
+import { withContext } from '@/seo/schema';
 interface Props {
   data: Record<string, unknown> | Record<string, unknown>[];
 }
 const { data } = Astro.props;
-const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const json = JSON.stringify(withContext(data)).replace(/</g, '\\u003c');
 ---
 <script is:inline type="application/ld+json" set:html={json} />

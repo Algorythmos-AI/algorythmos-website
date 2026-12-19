@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { orgGraph, professionalService, breadcrumb, ogImageUrl, isoDateTime } from './schema';
+import { orgGraph, professionalService, breadcrumb, ogImageUrl, isoDateTime, imageObject, withContext } from './schema';
 import { BUSINESS, SAME_AS, regionPostalAddress, regionAddressLine } from '@/data/business';
 import { services } from '@/data/services';
 
@@ -103,5 +103,22 @@ describe('isoDateTime', () => {
   });
   it('leaves a full datetime untouched', () => {
     expect(isoDateTime('2026-09-25T10:00:00Z')).toBe('2026-09-25T10:00:00Z');
+  });
+});
+
+describe('withContext', () => {
+  it('adds the schema.org context to a bare node', () => {
+    const img = imageObject({ path: '/x.svg', alt: 'x', width: 1, height: 1 });
+    expect(img).not.toHaveProperty('@context');
+    expect(withContext(img)).toEqual({ '@context': 'https://schema.org', ...img });
+  });
+
+  it('leaves a node that already declares a context untouched', () => {
+    expect(withContext(orgGraph)).toBe(orgGraph);
+  });
+
+  it('handles arrays item by item', () => {
+    const out = withContext([{ '@type': 'Thing' }, { '@context': 'https://schema.org', '@type': 'Thing' }]);
+    expect(out.every((n) => n['@context'] === 'https://schema.org')).toBe(true);
   });
 });

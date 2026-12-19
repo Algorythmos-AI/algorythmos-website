@@ -75,6 +75,23 @@ export function imageObject({ path, alt, width, height, primary }: ImageObjectIn
   };
 }
 
+/**
+ * Every top-level JSON-LD block needs `@context`, or parsers read it as plain JSON
+ * with no schema.org meaning. Helpers such as `imageObject()` return bare nodes
+ * (they are also nested inside parents that carry the context), so `JsonLd.astro`
+ * runs each block through this: a block that already declares `@context` is left
+ * untouched; one without gets the schema.org context. Arrays are handled per item.
+ */
+export const SCHEMA_CONTEXT = 'https://schema.org';
+type LdNode = Record<string, unknown>;
+export function withContext(data: LdNode): LdNode;
+export function withContext(data: LdNode[]): LdNode[];
+export function withContext(data: LdNode | LdNode[]): LdNode | LdNode[];
+export function withContext(data: LdNode | LdNode[]): LdNode | LdNode[] {
+  if (Array.isArray(data)) return data.map((d) => withContext(d));
+  return '@context' in data ? data : { '@context': SCHEMA_CONTEXT, ...data };
+}
+
 export const orgGraph = {
   '@context': 'https://schema.org',
   '@graph': [
