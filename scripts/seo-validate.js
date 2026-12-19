@@ -264,8 +264,14 @@ function validatePage(page) {
     let parsedOk = 0;
     for (const block of ldBlocks) {
       try {
-        JSON.parse(block);
+        const parsed = JSON.parse(block);
         parsedOk++;
+        // A top-level block without @context has no schema.org meaning.
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        if (items.some((n) => !n || typeof n !== 'object' || !n['@context'])) {
+          log.error('JSON-LD block without @context (type: ' + items.map((n) => n && n['@type']).join(', ') + ')');
+          errors++;
+        }
       } catch (err) {
         log.error(`Invalid JSON-LD: ${err.message}`);
         errors++;
