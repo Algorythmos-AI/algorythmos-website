@@ -58,6 +58,26 @@ export interface BlogPost {
 
 export const blog: BlogPost[] = [
   {
+    slug: 'radio-signals-testing-ai',
+    postIndex: 25,
+    date: '2026-12-24',
+    // A research note on the OpenRF Intelligence Lab, release v0.2.0. Every result is on simulated
+    // signals, and every figure comes from that release's model card or a committed results.json
+    // (docs/COPY_CLAIMS_SIGNOFF.md §6; the chart values are pinned in blogCharts.test.ts).
+    body: [
+      { kind: 'prose', base: 'content.0', paragraphs: [0, 1] },
+      { kind: 'prose', base: 'content.1', paragraphs: [0, 1, 2] },
+      { kind: 'prose', base: 'content.2', paragraphs: [0, 1, 2] },
+      { kind: 'prose', base: 'content.3', paragraphs: [0, 1] },
+      { kind: 'chart', label: 'Accuracy on the confirmation recordings', index: 0 },
+      { kind: 'prose', base: 'content.4', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'prose', base: 'content.5', paragraphs: [0], list: [0, 1, 2, 3, 4] },
+      { kind: 'chart', label: 'Accuracy by signal-to-noise ratio', index: 1 },
+      { kind: 'prose', base: 'content.6', paragraphs: [0], list: [0, 1, 2, 3] },
+      { kind: 'prose', base: 'content.7', paragraphs: [0, 1] },
+    ],
+  },
+  {
     slug: 'quantum-computing-explained',
     postIndex: 24,
     date: '2026-12-06',

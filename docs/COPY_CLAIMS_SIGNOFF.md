@@ -520,6 +520,37 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
         `blogDetail.posts.quantum-computing-explained.sources.*`; `src/data/blogSources.test.ts` keeps
         EN and FR citing the same URLs.
 - [x] **Sam confirmed** (6 Dec 2026) the post's framing of complexity theory (P vs BPP vs BQP) reads correctly for students.
+- [ ] **Radio-signal study (24 Dec 2026):** `radio-signals-testing-ai` (EN + FR). A research note on the
+      OpenRF Intelligence Lab, release v0.2.0. Awaiting Sam's sign-off. The page says near the top that every
+      result is on **simulated** signals and that the project is receive-only: it does not transmit or jam,
+      decode the content of anyone's communications, or identify devices or people. No client, field, defence,
+      certification or regulatory claim is made, and the page says the models were not tested on other
+      kinds of sensor data. Paths below are in that repository at tag `v0.2.0`; values were re-read from the
+      files on 24 Dec 2026:
+
+      | Figure on the page | Source |
+      |---|---|
+      | 73.0% (70.0–75.9); 86.8% (84.4–89.1); 87.8% (85.4–90.0); 94.6% (93.3–95.9) | EXP-010 `results.json`, `confirmation.arms.{iq_resnet, iq_resnet_cfo, svm_13, iq_resnet_shift}`: `accuracy`, `ci95_recording_bootstrap` |
+      | 480 confirmation recordings; 384 development recordings; five trained models behind each figure | EXP-010 `results.json`, `confirmation.corpus.recordings`, `split.development.recordings`, `seeds` |
+      | Seven types; 13 measurements; windows of about four milliseconds | `docs/model-card.md` ("What it does", "Performance") |
+      | 99.6% against 86.2% (random forest, mean of five seeds, no interval published) | EXP-002 `results.json`, `summary.acc_random.mean`, `summary.acc_grouped.mean` |
+      | +5.7 points (−0.6 to +12.9) against 14 measurements, then −6.5 points (−9.4 to −3.6) against 13 | EXP-007 `results.json`, `metrics.spectrogram_cnn.delta_vs_svm` and `delta_vs_svm_ci95`; EXP-010 `results.json`, `confirmation.P1.delta` and `ci95` |
+      | 12.3% of BPSK windows read as QPSK (validation) | EXP-010 `results.json`, `validation_diagnostics.confusion_matrix.iq_resnet_shift` (289 of 2,356); `docs/model-card.md` |
+      | 82.1% below 0 dB, and the second chart (validation) | EXP-010 `results.json`, `validation_diagnostics.accuracy_by_snr.{svm_13, iq_resnet_shift}` |
+      | "Within one point", fixed before the run; the lead is not a pre-registered test | EXP-010 `results.json`, `primary.P3`; `docs/model-card.md` ("Caveat on the comparison") |
+      | 92.0 to 95.8% across the five networks | EXP-010 `results.json`, `confirmation.arms.iq_resnet_shift.accuracy_per_seed` |
+      | The third design missed its target (QPSK 0.58 and 16-QAM 0.66 recall, against 0.8) | EXP-010 `results.json`, `confirmation.verdict.P2`, `P2_fusion_recall` |
+      | 88.7% for the 13 measurements in an earlier experiment | EXP-008 `results.json`, `confirmation.frozen.accuracy` |
+      | Training shifts cover exactly the simulator's range; no echoes, fading or drift; one fixed AM/FM message | `src/openrf/ml/fusion.py` (`MAX_CFO`), `src/openrf/pipeline/corpus.py`, `src/openrf/sim/signals.py` |
+
+      The chart values and intervals are pinned in `src/data/blogCharts.test.ts`. For Sam to confirm:
+      - The lab is published under Sam's **personal GitHub account** (`skalaliya`), and the post describes it
+        as Algorythmos research ("we"). The page says that the founder publishes it.
+      - The linked lab and repository also contain material the post does not mention, including a
+        simulated drone-to-controller link and hardware designs that have not been built.
+      - The confirmation recordings were also scored by two earlier experiments in the lab (EXP-008 and
+        EXP-009, listed in `experiments/REGISTER.md`), whose decisions were committed beforehand. The post
+        says so; "scored a single time" refers to these networks.
 
 ---
 

@@ -226,6 +226,31 @@ export const blogCharts: Record<string, ChartDef[]> = {
       ],
     },
   ],
+
+  // ── Radio-signal study ──────────────────────────────────────────────────
+  // OpenRF Intelligence Lab v0.2.0, experiments/EXP-010-closing-the-gaps/results.json, as percent
+  // to one decimal. Simulated data. Pinned in blogCharts.test.ts.
+  'radio-signals-testing-ai': [
+    {
+      // confirmation.arms.{iq_resnet, iq_resnet_cfo, svm_13, iq_resnet_shift}.accuracy
+      type: 'bar',
+      titleKey: keys('radio-signals-testing-ai', 0).title,
+      captionKey: keys('radio-signals-testing-ai', 0).caption,
+      labelKeys: labelKeys('radio-signals-testing-ai', 0, 4),
+      datasets: [{ labelKey: keys('radio-signals-testing-ai', 0).series(0), data: [73, 86.8, 87.8, 94.6] }],
+    },
+    {
+      // validation_diagnostics.accuracy_by_snr.{svm_13, iq_resnet_shift}
+      type: 'bar',
+      titleKey: keys('radio-signals-testing-ai', 1).title,
+      captionKey: keys('radio-signals-testing-ai', 1).caption,
+      labelKeys: labelKeys('radio-signals-testing-ai', 1, 6),
+      datasets: [
+        { labelKey: keys('radio-signals-testing-ai', 1).series(0), data: [74.1, 89.6, 81.1, 90.2, 91.2, 91.2] },
+        { labelKey: keys('radio-signals-testing-ai', 1).series(1), data: [82.1, 93.3, 97.8, 98.9, 96.2, 98.1] },
+      ],
+    },
+  ],
 };
 
 export const getBlogCharts = (slug: string): ChartDef[] => blogCharts[slug] ?? [];
