@@ -76,6 +76,11 @@ export const serviceRelated: Record<string, RelatedRef[]> = {
 
 /** Blog post → the service it supports + sibling posts. */
 export const blogRelated: Record<string, RelatedRef[]> = {
+  'radio-signals-testing-ai': [
+    { type: 'service', slug: 'data-feature-management' },
+    { type: 'blog', slug: 'feature-stores-lineage' },
+    { type: 'case-study', slug: 'signals-fibre-satellites-orbital-compute' },
+  ],
   'quantum-computing-explained': [
     { type: 'service', slug: 'ai-platform-engineering' },
     { type: 'blog', slug: 'why-memory-density-matters-for-ai' },
@@ -102,6 +107,7 @@ export const blogRelated: Record<string, RelatedRef[]> = {
   'feature-stores-lineage': [
     { type: 'service', slug: 'data-feature-management' },
     { type: 'blog', slug: 'model-monitoring-drift' },
+    { type: 'blog', slug: 'radio-signals-testing-ai' },
   ],
   'agentic-ai': [
     { type: 'service', slug: 'agentic-automation' },
@@ -181,6 +187,7 @@ export const caseStudyRelated: Record<string, RelatedRef[]> = {
     { type: 'blog', slug: 'where-ai-runs-fibre-satellite-orbit' },
     { type: 'case-study', slug: 'satellite-link-monitoring' },
     { type: 'case-study', slug: 'ai-robotics-space-bitcoin-convergence' },
+    { type: 'blog', slug: 'radio-signals-testing-ai' },
   ],
   'satellite-link-monitoring': [
     { type: 'service', slug: 'model-monitoring' },
