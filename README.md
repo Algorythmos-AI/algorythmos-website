@@ -17,7 +17,7 @@ intelligence, SQL dashboards and MLOps for SMEs in Australia and France.
 | Testing | Vitest (unit), Playwright (e2e), custom SEO / i18n / link validators |
 | Hosting | Vercel |
 
-Node 22 (`.nvmrc`).
+Node 22.23.4 or newer (`.nvmrc` selects 22; Astro sets the minimum).
 
 ## Quick start
 
