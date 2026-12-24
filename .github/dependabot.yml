@@ -60,6 +60,11 @@ updates:
       # cannot resolve it (#99). Stay on 7.0.1; 7.2+ is offered and tested as usual.
       - dependency-name: "@astrojs/react"
         versions: ["7.1.x"]
+      # 4.6.3 takes the chart chunk to 201.2 kB, over the 200 kB gate in
+      # scripts/perf-report.js, and fixes no advisory (#129, #139). Later versions
+      # are offered and tested as usual.
+      - dependency-name: "chart.js"
+        versions: ["4.6.3"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
