@@ -57,6 +57,9 @@ Bustle-studios/
 # Company bank correspondence — never commit (account confirmations, statements)
 business-bank-account/
 
+# Stripe account record — never commit (account ids, connected client accounts)
+/stripe/
+
 # Supplier bills / receipts — never commit
 bills/
 
