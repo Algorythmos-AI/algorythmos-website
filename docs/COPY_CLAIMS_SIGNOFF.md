@@ -520,8 +520,8 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
         `blogDetail.posts.quantum-computing-explained.sources.*`; `src/data/blogSources.test.ts` keeps
         EN and FR citing the same URLs.
 - [x] **Sam confirmed** (6 Dec 2026) the post's framing of complexity theory (P vs BPP vs BQP) reads correctly for students.
-- [ ] **Radio-signal study (24 Dec 2026):** `radio-signals-testing-ai` (EN + FR). A research note on the
-      OpenRF Intelligence Lab, release v0.2.0. Awaiting Sam's sign-off. The page says near the top that every
+- [x] **Radio-signal study (24 Dec 2026):** `radio-signals-testing-ai` (EN + FR). A research note on the
+      OpenRF Intelligence Lab, release v0.2.0. Signed off by Sam Kalaliya on 25 Dec 2026. The page says near the top that every
       result is on **simulated** signals and that the project is receive-only: it does not transmit or jam,
       decode the content of anyone's communications, or identify devices or people. No client, field, defence,
       certification or regulatory claim is made, and the page says the models were not tested on other
@@ -543,7 +543,7 @@ The build enforces the voice and compliance wording: `npm run i18n:check` fails 
       | 88.7% for the 13 measurements in an earlier experiment | EXP-008 `results.json`, `confirmation.frozen.accuracy` |
       | Training shifts cover exactly the simulator's range; no echoes, fading or drift; one fixed AM/FM message | `src/openrf/ml/fusion.py` (`MAX_CFO`), `src/openrf/pipeline/corpus.py`, `src/openrf/sim/signals.py` |
 
-      The chart values and intervals are pinned in `src/data/blogCharts.test.ts`. For Sam to confirm:
+      The chart values and intervals are pinned in `src/data/blogCharts.test.ts`. The sign-off also covers:
       - The lab is published under Sam's **personal GitHub account** (`skalaliya`), and the post describes it
         as Algorythmos research ("we"). The page says that the founder publishes it.
       - The linked lab and repository also contain material the post does not mention, including a
