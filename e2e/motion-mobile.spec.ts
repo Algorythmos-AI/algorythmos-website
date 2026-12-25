@@ -19,11 +19,34 @@ const center = (page: Page, selector: string) =>
     .first()
     .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 
+/**
+ * The sphere's entrance runs to its end. Judged by frames, not seconds: a frame moves
+ * the entrance on by 0.05 s at most, so a slow runner needs 44 of them however long
+ * each one takes. It fails if drawing stops, or if a full entrance's worth of frames
+ * (264 on a 120 Hz screen) goes by several times over without the sphere forming.
+ */
+const STALLED_MS = 10_000;
+const MAX_FRAMES = 1000;
+const orbForms = async (page: Page) => {
+  const formed = async () => (await page.locator('[data-neural-orb]').getAttribute('data-orb-formed')) === '1';
+  const first = await orbFrames(page);
+  let drawn = first;
+  while (!(await formed())) {
+    expect(drawn - first, 'frames drawn without the sphere forming').toBeLessThan(MAX_FRAMES);
+    await expect
+      .poll(async () => (await formed()) || (await orbFrames(page)) > drawn, { message: 'the sphere stopped drawing before it had formed', timeout: STALLED_MS })
+      .toBe(true);
+    drawn = await orbFrames(page);
+    await page.waitForTimeout(100);
+  }
+};
+
 test.beforeEach(async ({ page }) => {
   await noWebgl(page);
 });
 
 test('the homepage sphere draws from the start, with no touch', async ({ page }) => {
+  test.setTimeout(180_000); // only a very slow runner comes near it: see orbForms
   const errors = watchErrors(page);
   await page.goto(HOME);
   await center(page, '[data-neural-orb]');
@@ -34,7 +57,7 @@ test('the homepage sphere draws from the start, with no touch', async ({ page })
      a second, and how fast is the device's business, not this test's. */
   const before = await orbFrames(page);
   await expect.poll(() => orbFrames(page), { timeout: 5000 }).toBeGreaterThan(before);
-  await expect(orb).toHaveAttribute('data-orb-formed', '1', { timeout: 6000 });
+  await orbForms(page);
   expect(errors).toEqual([]);
 });
 
