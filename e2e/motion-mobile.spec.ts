@@ -96,21 +96,23 @@ test('the hero console plays its story', async ({ page }) => {
 test('the technology belt is moving', async ({ page }) => {
   await page.goto(HOME);
   const belt = page.locator('.tech-belt');
+  const track = page.locator('.tech-track').first();
+  await expect.poll(() => track.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
+  const x = () => track.evaluate((el) => el.getBoundingClientRect().x);
   /* Sections above it take their real height as they are first rendered
-     (content-visibility), which moves the belt: centre it until it stays put. */
+     (content-visibility), which moves the belt, on a slow runner even while it is being
+     measured. So the whole measurement is one attempt: centred, on screen before and
+     after, and travelled in between. A belt that does not move fails every attempt. */
   await expect(async () => {
     await center(page, '.tech-belt');
     await page.waitForTimeout(250);
-    await expect(belt).toBeInViewport({ ratio: 1 });
-  }).toPass({ timeout: 10_000 });
-  const track = page.locator('.tech-track').first();
-  await expect.poll(() => track.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
-  expect(await track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('running');
-  const x = () => track.evaluate((el) => el.getBoundingClientRect().x);
-  const before = await x();
-  await page.waitForTimeout(700);
-  await expect(belt).toBeInViewport({ ratio: 1 });
-  expect(await x(), 'the belt has travelled').toBeLessThan(before - 5);
+    await expect(belt).toBeInViewport({ ratio: 1, timeout: 1000 });
+    expect(await track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('running');
+    const before = await x();
+    await page.waitForTimeout(700);
+    await expect(belt).toBeInViewport({ ratio: 1, timeout: 1000 });
+    expect(await x(), 'the belt has travelled').toBeLessThan(before - 5);
+  }).toPass({ timeout: 15_000 });
 });
 
 test('scroll reveals: content below the fold arrives as it is reached', async ({ page }) => {
