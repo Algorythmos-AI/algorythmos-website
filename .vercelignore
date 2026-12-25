@@ -13,6 +13,9 @@ apple-developer/
 SOW*
 Bustle-studios/
 business-bank-account/
+
+# Stripe account record — never commit (account ids, connected client accounts)
+/stripe/
 bills/
 ~$*
 Integrant-Logo-*.png
