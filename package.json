@@ -35,7 +35,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.5.3",
     "chart.js": "^4.6.2",
-    "nodemailer": "^10.6.11",
+    "nodemailer": "^11.1.0",
     "react": "^18.3.1",
     "react-chartjs-2": "^6.0.2",
     "react-dom": "^18.3.1",
