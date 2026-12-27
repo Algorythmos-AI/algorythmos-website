@@ -39,7 +39,7 @@
     "react": "^18.3.1",
     "react-chartjs-2": "^6.0.2",
     "react-dom": "^18.3.1",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -51,7 +51,7 @@
     "@types/nodemailer": "^8.0.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@vitest/coverage-v8": "^5.1.2",
     "astro-og-canvas": "^0.13.3",
     "autoprefixer": "^10.7.1",
